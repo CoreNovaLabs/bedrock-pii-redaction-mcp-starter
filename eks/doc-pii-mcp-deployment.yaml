@@ -1,0 +1,55 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: corenova-doc-pii-mcp
+  labels:
+    app: corenova-doc-pii-mcp
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: corenova-doc-pii-mcp
+  template:
+    metadata:
+      labels:
+        app: corenova-doc-pii-mcp
+    spec:
+      securityContext:
+        runAsNonRoot: true
+        runAsUser: 10001
+      containers:
+        - name: doc-pii-mcp
+          image: 709825985650.dkr.ecr.us-east-1.amazonaws.com/corenova-intelligence/corenova/doc-pii-mcp:1.0.0
+          ports:
+            - containerPort: 8080
+          resources:
+            requests:
+              cpu: "500m"
+              memory: "512Mi"
+            limits:
+              cpu: "1000m"
+              memory: "1Gi"
+          readinessProbe:
+            httpGet:
+              path: /ping
+              port: 8080
+            initialDelaySeconds: 5
+            periodSeconds: 10
+          livenessProbe:
+            httpGet:
+              path: /ping
+              port: 8080
+            initialDelaySeconds: 15
+            periodSeconds: 20
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: corenova-doc-pii-mcp
+spec:
+  type: ClusterIP
+  selector:
+    app: corenova-doc-pii-mcp
+  ports:
+    - port: 8080
+      targetPort: 8080
