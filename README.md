@@ -1,5 +1,8 @@
 # VPC-Private PII Redaction & AI Guard MCP Servers on AWS (EKS, ECS & Bedrock AgentCore)
 
+> **1080p Architecture & Deployment Walkthrough (YouTube):** https://www.youtube.com/watch?v=neBN3nVZCyU
+
+
 Production-ready **Kubernetes (Amazon EKS)**, **Amazon ECS Fargate (CloudFormation)**, and **Python MCP / Amazon Bedrock AgentCore** deployment templates for CoreNova's two **AWS Marketplace ContainerProducts**:
 
 1. **CoreNova Private Document & PII Redaction MCP Server** (`$79/mo` or `$699/yr` via AWS Marketplace)
