@@ -6,8 +6,9 @@
 Production-ready **Kubernetes (Amazon EKS)**, **Amazon ECS Fargate (CloudFormation)**, and **Python MCP / Amazon Bedrock AgentCore** deployment templates for CoreNova's two **AWS Marketplace ContainerProducts**:
 
 1. **CoreNova Private Document & PII Redaction MCP Server** (`$79/mo` or `$699/yr` via AWS Marketplace)
-   - Offline PDF, DOCX, XLSX, and text extraction + deterministic `<15ms` PII & cloud secret redaction (Luhn-validated cards, SSN, IBAN, AWS/GitHub/API keys, PEM, JWT) + RAG chunking inside your own AWS VPC.
-   - ECR Image (after subscribing on AWS Marketplace): `709825985650.dkr.ecr.us-east-1.amazonaws.com/corenova-intelligence/corenova/doc-pii-mcp:1.0.0`
+   - Offline PDF, DOCX, XLSX, PPTX, HTML, and CSV extraction + deterministic `<15ms` PII & cloud secret redaction (Luhn-validated cards, SSN, IBAN, AWS/GitHub/API keys, PEM, JWT) + RAG chunking inside your own AWS VPC.
+   - **v1.1.0 Hidden-Surface Coverage**: Scans & redacts **document metadata** (`PDF /Author, /Creator, /Subject`, Office `core_properties` via `redact_metadata=true`), **DOCX headers/footers**, **PPTX speaker notes**, and **Excel `hidden` / `veryHidden` worksheets** with explicit policy control (`include_hidden_sheets=true|false` + `hidden_sheets_detected`/`hidden_sheets_skipped` audit fields).
+   - ECR Image (after subscribing on AWS Marketplace): `709825985650.dkr.ecr.us-east-1.amazonaws.com/corenova-intelligence/corenova/doc-pii-mcp:1.0.0` (and `1.1.0` rolling out)
 2. **CoreNova AI Guard - Prompt Injection & PII Firewall MCP Server** (`$99/mo` or `$899/yr` via AWS Marketplace)
    - Sub-15ms deterministic prompt-injection, jailbreak, and 17+ PII/secret firewall exposing REST (`/v1/guard`, `/v1/redact`, `/v1/inspect`), Bedrock AgentCore (`/ping`, `/invocations`), and Streamable HTTP MCP (`/mcp`).
    - ECR Image (after subscribing on AWS Marketplace): `709825985650.dkr.ecr.us-east-1.amazonaws.com/corenova-intelligence/corenova/ai-guard-mcp:1.0.2`
