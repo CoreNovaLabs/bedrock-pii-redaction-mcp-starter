@@ -32,6 +32,7 @@ Both containers are multi-architecture (`linux/amd64` + AWS Graviton `linux/arm6
    ```
 
 ## Documentation & Support
-- Product Specifications: https://www.corenovacloud.com/en/products/
-- Security Baseline & SLA: https://www.corenovacloud.com/en/security/
+- Product Specifications: https://www.corenovacloud.com/en/products/?utm_source=github&utm_medium=readme&utm_campaign=bedrock-pii-redaction-mcp-starter
+- Security Baseline & SLA: https://www.corenovacloud.com/en/security/?utm_source=github&utm_medium=readme&utm_campaign=bedrock-pii-redaction-mcp-starter
+- Live Sandbox: https://guard.corenovacloud.com/?utm_source=github&utm_medium=readme&utm_campaign=bedrock-pii-redaction-mcp-starter
 - Support: `support@corenovacloud.com`
